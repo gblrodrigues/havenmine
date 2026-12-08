@@ -7,6 +7,8 @@ import me.gblrod.havenmine.features.cosmetics.command.CosmeticsCommand
 import me.gblrod.havenmine.features.cosmetics.gui.CosmeticsMenuService
 import me.gblrod.havenmine.features.craft.command.CraftCommand
 import me.gblrod.havenmine.features.enderchest.command.EnderchestCommand
+import me.gblrod.havenmine.features.fly.command.FlyCommand
+import me.gblrod.havenmine.features.fly.service.FlyFallProtectionService
 import me.gblrod.havenmine.features.food.command.FoodCommand
 import me.gblrod.havenmine.features.health.command.HealthCommand
 import me.gblrod.havenmine.features.light.command.LightCommand
@@ -18,7 +20,8 @@ class CommandRegister(
     private val plugin: JavaPlugin,
     private val playerFeedbackService: PlayerFeedbackService,
     private val cosmeticsMenuService: CosmeticsMenuService,
-    private val cooldownSeconds: Long
+    private val cooldownSeconds: Long,
+    private val flyFallProtectionService: FlyFallProtectionService
 ) {
     fun register(): Boolean {
         val commandNames = listOf(
@@ -30,7 +33,8 @@ class CommandRegister(
             CommandsName.GITHUB_COMMAND,
             CommandsName.COSMETICS_COMMAND,
             CommandsName.ENDERCHEST_COMMAND,
-            CommandsName.ANVIL_COMMAND
+            CommandsName.ANVIL_COMMAND,
+            CommandsName.FLY_COMMAND
         )
 
         val commands = commandNames.mapNotNull { name ->
@@ -68,6 +72,13 @@ class CommandRegister(
 
         commands.getValue(CommandsName.ANVIL_COMMAND).setExecutor(
             AnvilCommand(playerFeedbackService = playerFeedbackService)
+        )
+
+        commands.getValue(CommandsName.FLY_COMMAND).setExecutor(
+            FlyCommand(
+                playerFeedbackService = playerFeedbackService,
+                flyFallProtectionService = flyFallProtectionService
+            )
         )
 
         commands.getValue(CommandsName.LIGHT_COMMAND).setExecutor(

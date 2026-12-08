@@ -6,6 +6,8 @@ import me.gblrod.havenmine.core.service.PlayerFeedbackService
 import me.gblrod.havenmine.features.cosmetics.gui.CosmeticsMenuContentFactory
 import me.gblrod.havenmine.features.cosmetics.gui.CosmeticsMenuService
 import me.gblrod.havenmine.features.cosmetics.listener.CosmeticsMenuListener
+import me.gblrod.havenmine.features.fly.listener.FlyListener
+import me.gblrod.havenmine.features.fly.service.FlyFallProtectionService
 import me.gblrod.havenmine.features.particles.movement.listener.MovementParticleListener
 import me.gblrod.havenmine.features.particles.movement.listener.MovementTrailPersistenceListener
 import me.gblrod.havenmine.features.particles.movement.repository.MovementTrailStorage
@@ -24,6 +26,7 @@ class HavenMinePlugin : JavaPlugin() {
 
         val messageService = MessageService(config = config)
         val playerFeedbackService = PlayerFeedbackService(messageService = messageService)
+        val flyFallProtectionService = FlyFallProtectionService()
 
         val storage = MovementTrailStorage(plugin = this)
         movementTrailStorage = storage
@@ -44,7 +47,8 @@ class HavenMinePlugin : JavaPlugin() {
             plugin = this,
             playerFeedbackService = playerFeedbackService,
             cosmeticsMenuService = cosmeticsMenuService,
-            cooldownSeconds = defaultCooldownSeconds
+            cooldownSeconds = defaultCooldownSeconds,
+            flyFallProtectionService = flyFallProtectionService
         )
 
         if (!commandRegistrar.register()) {
@@ -73,6 +77,11 @@ class HavenMinePlugin : JavaPlugin() {
                 movementTrailService = movementTrailService,
                 movementTrailRepository = movementTrailRepository
             ),
+            this
+        )
+
+        server.pluginManager.registerEvents(
+            FlyListener(flyFallProtectionService = flyFallProtectionService),
             this
         )
 

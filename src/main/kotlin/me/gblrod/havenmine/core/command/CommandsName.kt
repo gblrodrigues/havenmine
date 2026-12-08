@@ -10,4 +10,5 @@ object CommandsName {
     const val COSMETICS_COMMAND = "cosmetics"
     const val ENDERCHEST_COMMAND = "enderchest"
     const val ANVIL_COMMAND = "anvil"
+    const val FLY_COMMAND = "fly"
 }
