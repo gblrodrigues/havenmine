@@ -49,3 +49,7 @@ commands:
     description: Open an Anvil interface
     aliases:
       - bigorna
+  fly:
+    description: Toggles flight mode
+    aliases:
+      - voar

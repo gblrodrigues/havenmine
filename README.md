@@ -29,14 +29,15 @@ This is a personal hobby and portfolio project currently under development.
 * **Persistent selections:** Equipped movement trails are stored in SQLite and restored when players rejoin or the server restarts.
 
 ### Utility Commands
-| Command   | Description                                                                              |
-|----------------|-------------------------------------------------------------------------------------|
-| `/food`        | Restores hunger, saturation, and exhaustion.                                        |
-| `/health`      | Restores the player's health.                                                       |
-| `/craft`       | Opens a virtual crafting table.                                                     |
-| `/light`       | Toggles night vision. The effect can be disabled while its cooldown is active.      |
-| `/anvil`       | Open an Anvil interface                                                             |  
-| `/enderchest`  | Open an Enderchest interface                                                        |
+| Command       | Description                                                                    |
+|---------------|--------------------------------------------------------------------------------|
+| `/food`       | Restores hunger, saturation, and exhaustion.                                   |
+| `/health`     | Restores the player's health.                                                  |
+| `/craft`      | Opens a virtual crafting table.                                                |
+| `/light`      | Toggles night vision. The effect can be disabled while its cooldown is active. |
+| `/anvil`      | Open an Anvil interface                                                        |  
+| `/enderchest` | Open an Enderchest interface                                                   |
+| `/fly`        | Toggles flight mode and prevents fall damage when disabled midair.             |
 
 Hunger and health commands are restricted to Survival and Adventure modes. The light command is available in all game modes.
 
@@ -72,7 +73,7 @@ HavenMine includes automated unit and integration tests for movement trail persi
 
 | Category             | Technology                                                                                                                                                                   |
 |----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Language             | [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.20-7F52FF?style=flat\&logo=kotlin\&logoColor=white)](https://kotlinlang.org/)                                             |
+| Language             | [![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=flat\&logo=kotlin\&logoColor=white)](https://kotlinlang.org/)                                              |
 | Runtime              | [![Java](https://img.shields.io/badge/Java-25%2B-ED8B00?style=flat\&logo=openjdk\&logoColor=white)](https://openjdk.org/)                                                    |
 | Database             | [![SQLite](https://img.shields.io/badge/SQLite-3.53.4.0-003B57?style=flat&logo=sqlite&logoColor=white)](https://www.sqlite.org/)                                             |
 | Testing              | [![JUnit 6](https://img.shields.io/badge/JUnit-6-25A162?style=flat)](https://junit.org/) [![MockK](https://img.shields.io/badge/MockK-FF9800?style=flat)](https://mockk.io/) |
@@ -85,7 +86,7 @@ HavenMine includes automated unit and integration tests for movement trail persi
 
 HavenMine uses a feature-oriented package structure with shared components for common functionality.
 
-* **Feature-based organization:** Commands and gameplay systems are grouped by feature, including `food`, `health`, `craft`, `light`, `social`, and `cosmetics`.
+* **Feature-based organization:** Commands and gameplay systems are grouped by feature, including `food`, `health`, `craft`, `light`, `social`, `enderchest`, `anvil`, `fly` and `cosmetics`.
 * **Reusable command handling:** A shared `CooldownCommand` base class and `CommandCooldownManager` handle cooldown behavior without duplicating the same logic across commands.
 * **Cosmetics system:** Dedicated GUI components manage menu creation, item presentation, navigation, and movement trail selection.
 * **Movement particles:** A movement listener detects player movement and jumping to emit the selected particle effect.

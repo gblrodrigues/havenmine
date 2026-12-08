@@ -78,6 +78,9 @@ messages:
   food_enabled: "<aqua><b>FOOD!</b></aqua> <yellow>Fome <green>restaurada</green> com sucesso.</yellow>"
   food_error: "<aqua><b>FOOD!</b></aqua> <red>Você já está saciado.</red>"
 
+  fly_enabled: "<aqua><b>FLY!</b></aqua> <yellow>Modo de voo <green>ativado</green> com sucesso.</yellow>"
+  fly_disabled: "<aqua><b>FLY!</b></aqua> <yellow>Modo de voo <red>desativado</red> com sucesso.</yellow>"
+
   command_cooldown: "<red><b>ERROR!</b> Aguarde <yellow>%time%</yellow> para utilizar este comando novamente.</red>"
 
   invalid_game_mode: "<red><b>ERROR!</b> Comando indisponível para este modo de jogo.</red>"
