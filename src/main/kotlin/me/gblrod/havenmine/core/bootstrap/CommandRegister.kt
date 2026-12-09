@@ -10,6 +10,7 @@ import me.gblrod.havenmine.features.enderchest.command.EnderchestCommand
 import me.gblrod.havenmine.features.fly.command.FlyCommand
 import me.gblrod.havenmine.features.fly.service.FlyFallProtectionService
 import me.gblrod.havenmine.features.food.command.FoodCommand
+import me.gblrod.havenmine.features.gamemode.command.GamemodeCommand
 import me.gblrod.havenmine.features.health.command.HealthCommand
 import me.gblrod.havenmine.features.light.command.LightCommand
 import me.gblrod.havenmine.features.social.command.SocialProfileCommand
@@ -34,7 +35,8 @@ class CommandRegister(
             CommandsName.COSMETICS_COMMAND,
             CommandsName.ENDERCHEST_COMMAND,
             CommandsName.ANVIL_COMMAND,
-            CommandsName.FLY_COMMAND
+            CommandsName.FLY_COMMAND,
+            CommandsName.GAMEMODE_COMMAND
         )
 
         val commands = commandNames.mapNotNull { name ->
@@ -78,6 +80,12 @@ class CommandRegister(
             FlyCommand(
                 playerFeedbackService = playerFeedbackService,
                 flyFallProtectionService = flyFallProtectionService
+            )
+        )
+
+        commands.getValue(CommandsName.GAMEMODE_COMMAND).setExecutor(
+            GamemodeCommand(
+                playerFeedbackService = playerFeedbackService
             )
         )
 
