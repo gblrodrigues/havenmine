@@ -81,9 +81,16 @@ messages:
   fly_enabled: "<aqua><b>FLY!</b></aqua> <yellow>Modo de voo <green>ativado</green> com sucesso.</yellow>"
   fly_disabled: "<aqua><b>FLY!</b></aqua> <yellow>Modo de voo <red>desativado</red> com sucesso.</yellow>"
 
-  command_cooldown: "<red><b>ERROR!</b> Aguarde <yellow>%time%</yellow> para utilizar este comando novamente.</red>"
+  command_gamemode_survival: "<aqua><b>GAMEMODE!</b></aqua> <yellow>Modo de jogo atualizado para <green>survival</green>.</yellow>"
+  command_gamemode_creative: "<aqua><b>GAMEMODE!</b></aqua> <yellow>Modo de jogo atualizado para <green>criativo</green>.</yellow>"
+  command_gamemode_adventure: "<aqua><b>GAMEMODE!</b></aqua> <yellow>Modo de jogo atualizado para <green>aventura</green>.</yellow>"
+  command_gamemode_spectator: "<aqua><b>GAMEMODE!</b></aqua> <yellow>Modo de jogo atualizado para <green>espectador</green>.</yellow>"
+  command_gamemode_already: "<aqua><b>GAMEMODE!</b></aqua> <red>Você já está nesse modo de jogo.</red>"
+  command_gamemode_invalid: "<aqua><b>GAMEMODE!</b></aqua> <red>Modo de jogo inválido.</red>"
 
+  command_cooldown: "<red><b>ERROR!</b> Aguarde <yellow>%time%</yellow> para utilizar este comando novamente.</red>"
   invalid_game_mode: "<red><b>ERROR!</b> Comando indisponível para este modo de jogo.</red>"
+
   command_player_only: "<red><b>ERROR!</b> Este comando só pode ser usado por um jogador.</red>"
 
   linkedin: >-

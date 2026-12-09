@@ -26,13 +26,12 @@ commands:
   linkedin:
     description: View my LinkedIn profile
     aliases:
-      - linked
       - in
 
   github:
     description: View my GitHub profile
     aliases:
-      - git
+      - gh
 
   cosmetics:
     description: Open the menu of cosmetics
@@ -49,7 +48,13 @@ commands:
     description: Open an Anvil interface
     aliases:
       - bigorna
+
   fly:
     description: Toggles flight mode
     aliases:
       - voar
+
+  gamemode:
+    description: Changes the game mode
+    aliases:
+      - gm

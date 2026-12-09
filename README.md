@@ -19,9 +19,9 @@ This is a personal hobby and portfolio project currently under development.
 
 ### Cosmetics
 
-| Command      | Description              |
-|--------------|--------------------------|
-| `/cosmetics` | Opens the cosmetics GUI. |
+| Command      | Description              | Aliases       |
+|--------------|--------------------------|---------------|
+| `/cosmetics` | Opens the cosmetics GUI. | `/cosmeticos` |
 
 * **Movement particle trails:** Select and equip particle effects that appear near the player's feet while walking, running, and jumping.
 * **Cosmetics GUI:** Browse movement trails and toggle the currently equipped effect.
@@ -29,24 +29,25 @@ This is a personal hobby and portfolio project currently under development.
 * **Persistent selections:** Equipped movement trails are stored in SQLite and restored when players rejoin or the server restarts.
 
 ### Utility Commands
-| Command       | Description                                                                    |
-|---------------|--------------------------------------------------------------------------------|
-| `/food`       | Restores hunger, saturation, and exhaustion.                                   |
-| `/health`     | Restores the player's health.                                                  |
-| `/craft`      | Opens a virtual crafting table.                                                |
-| `/light`      | Toggles night vision. The effect can be disabled while its cooldown is active. |
-| `/anvil`      | Open an Anvil interface                                                        |  
-| `/enderchest` | Open an Enderchest interface                                                   |
-| `/fly`        | Toggles flight mode and prevents fall damage when disabled midair.             |
+| Command       | Description                                                                    | Aliases                            |
+|---------------|--------------------------------------------------------------------------------|------------------------------------|
+| `/food`       | Restores hunger, saturation, and exhaustion.                                   | `/fome`                            |
+| `/health`     | Restores the player's health.                                                  | `/vida`                            |
+| `/craft`      | Opens a virtual crafting table.                                                | `/bancada`                         |
+| `/light`      | Toggles night vision. The effect can be disabled while its cooldown is active. | `/luz`                             |
+| `/anvil`      | Open an Anvil interface                                                        | `/bigorna`                         |
+| `/enderchest` | Open an Enderchest interface                                                   | `/ec`, `/echest`                   |
+| `/fly`        | Toggles flight mode and prevents fall damage when disabled midair.             | `/voar`                            |
+| `/gamemode`   | Changes the players game mode.                                                 | `/gm 0`, `/gm 1`, `/gm 2`, `/gm 3` |
 
 Hunger and health commands are restricted to Survival and Adventure modes. The light command is available in all game modes.
 
 ### Social Commands
 
-| Command     | Description                                       |
-|-------------|---------------------------------------------------|
-| `/linkedin` | Displays a clickable link to my LinkedIn profile. |
-| `/github`   | Displays a clickable link to my GitHub profile.   |
+| Command     | Description                                       | Aliases |
+|-------------|---------------------------------------------------|---------|
+| `/linkedin` | Displays a clickable link to my LinkedIn profile. | `/in`   |
+| `/github`   | Displays a clickable link to my GitHub profile.   | `/gh`   |
 
 ### Shared Systems
 
