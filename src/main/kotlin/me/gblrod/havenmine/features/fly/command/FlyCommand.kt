@@ -1,15 +1,14 @@
 package me.gblrod.havenmine.features.fly.command
 
-import me.gblrod.havenmine.core.command.keys.CommandMessageKeys
 import me.gblrod.havenmine.core.feedback.FeedbackSounds
 import me.gblrod.havenmine.core.service.PlayerFeedbackService
+import me.gblrod.havenmine.extensions.asPlayerOrNotify
 import me.gblrod.havenmine.features.fly.keys.FlyMessageKeys
 import me.gblrod.havenmine.features.fly.service.FlyFallProtectionService
 import org.bukkit.command.Command
 import org.bukkit.command.CommandExecutor
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Entity
-import org.bukkit.entity.Player
 
 class FlyCommand(
     private val playerFeedbackService: PlayerFeedbackService,
@@ -21,19 +20,13 @@ class FlyCommand(
         label: String,
         args: Array<out String>
     ): Boolean {
-        if (sender !is Player) {
-            playerFeedbackService.send(
-                sender = sender,
-                messageKey = CommandMessageKeys.PLAYER_ONLY
-            )
-            return true
-        }
+        val player = sender.asPlayerOrNotify(playerFeedbackService = playerFeedbackService) ?: return true
 
-        if (!sender.allowFlight) {
-            sender.allowFlight = true
-            sender.isFlying = true
+        if (!player.allowFlight) {
+            player.allowFlight = true
+            player.isFlying = true
             playerFeedbackService.send(
-                sender = sender,
+                sender = player,
                 messageKey = FlyMessageKeys.ENABLED,
                 sound = FeedbackSounds.SUCCESS
             )
@@ -43,13 +36,13 @@ class FlyCommand(
         val onGround = (sender as Entity).isOnGround
 
         if (onGround) {
-            flyFallProtectionService.removeProtection(player = sender)
+            flyFallProtectionService.removeProtection(player = player)
         } else {
-            flyFallProtectionService.protect(player = sender)
+            flyFallProtectionService.protect(player = player)
         }
 
-        sender.isFlying = false
-        sender.allowFlight = false
+        player.isFlying = false
+        player.allowFlight = false
         playerFeedbackService.send(
             sender = sender,
             messageKey = FlyMessageKeys.DISABLED,

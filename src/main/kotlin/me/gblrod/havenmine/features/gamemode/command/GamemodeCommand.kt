@@ -1,8 +1,8 @@
 package me.gblrod.havenmine.features.gamemode.command
 
-import me.gblrod.havenmine.core.command.keys.CommandMessageKeys
 import me.gblrod.havenmine.core.feedback.FeedbackSounds
 import me.gblrod.havenmine.core.service.PlayerFeedbackService
+import me.gblrod.havenmine.extensions.asPlayerOrNotify
 import me.gblrod.havenmine.features.gamemode.keys.GamemodeMessagesKey
 import org.bukkit.GameMode
 import org.bukkit.command.Command
@@ -19,17 +19,11 @@ class GamemodeCommand(
         label: String,
         args: Array<out String>
     ): Boolean {
-        if (sender !is Player) {
-            playerFeedbackService.send(
-                sender = sender,
-                messageKey = CommandMessageKeys.PLAYER_ONLY
-            )
-            return true
-        }
+        val player = sender.asPlayerOrNotify(playerFeedbackService = playerFeedbackService) ?: return true
 
         if (args.size != 1) {
             playerFeedbackService.send(
-                sender = sender,
+                sender = player,
                 messageKey = GamemodeMessagesKey.GAMEMODE_INVALID,
                 sound = FeedbackSounds.ERROR
             )
@@ -40,7 +34,7 @@ class GamemodeCommand(
         when (args.first()) {
             "0" -> {
                 changeGameMode(
-                    player = sender,
+                    player = player,
                     gameModeActual = GameMode.SURVIVAL,
                     messageKey = GamemodeMessagesKey.GAMEMODE_SURVIVAL
                 )
@@ -48,7 +42,7 @@ class GamemodeCommand(
 
             "1" -> {
                 changeGameMode(
-                    player = sender,
+                    player = player,
                     gameModeActual = GameMode.CREATIVE,
                     messageKey = GamemodeMessagesKey.GAMEMODE_CREATIVE
                 )
@@ -56,7 +50,7 @@ class GamemodeCommand(
 
             "2" -> {
                 changeGameMode(
-                    player = sender,
+                    player = player,
                     gameModeActual = GameMode.ADVENTURE,
                     messageKey = GamemodeMessagesKey.GAMEMODE_ADVENTURE
                 )
@@ -64,7 +58,7 @@ class GamemodeCommand(
 
             "3" -> {
                 changeGameMode(
-                    player = sender,
+                    player = player,
                     gameModeActual = GameMode.SPECTATOR,
                     messageKey = GamemodeMessagesKey.GAMEMODE_SPECTATOR
                 )
@@ -72,7 +66,7 @@ class GamemodeCommand(
 
             else -> {
                 playerFeedbackService.send(
-                    sender = sender,
+                    sender = player,
                     messageKey = GamemodeMessagesKey.GAMEMODE_INVALID,
                     sound = FeedbackSounds.ERROR
                 )

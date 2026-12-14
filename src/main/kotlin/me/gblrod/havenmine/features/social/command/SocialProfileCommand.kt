@@ -1,11 +1,10 @@
 package me.gblrod.havenmine.features.social.command
 
-import me.gblrod.havenmine.core.command.keys.CommandMessageKeys
 import me.gblrod.havenmine.core.service.PlayerFeedbackService
+import me.gblrod.havenmine.extensions.asPlayerOrNotify
 import org.bukkit.command.Command
 import org.bukkit.command.CommandExecutor
 import org.bukkit.command.CommandSender
-import org.bukkit.entity.Player
 
 class SocialProfileCommand(
     private val playerFeedbackService: PlayerFeedbackService,
@@ -17,16 +16,10 @@ class SocialProfileCommand(
         label: String,
         args: Array<out String>
     ): Boolean {
-        if (sender !is Player) {
-            playerFeedbackService.send(
-                sender = sender,
-                messageKey = CommandMessageKeys.PLAYER_ONLY
-            )
-            return true
-        }
+        val player = sender.asPlayerOrNotify(playerFeedbackService = playerFeedbackService) ?: return true
 
         playerFeedbackService.send(
-            sender = sender,
+            sender = player,
             messageKey = messageKey,
             sound = null
         )
