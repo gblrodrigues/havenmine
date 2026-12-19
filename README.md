@@ -39,6 +39,7 @@ This is a personal hobby and portfolio project currently under development.
 | `/enderchest` | Open an Enderchest interface                                                   | `/ec`, `/echest`                   |
 | `/fly`        | Toggles flight mode and prevents fall damage when disabled midair.             | `/voar`                            |
 | `/gamemode`   | Changes the players game mode.                                                 | `/gm 0`, `/gm 1`, `/gm 2`, `/gm 3` |
+| `/autosmelt` | Processes eligible inventory items using furnace and blast furnace recipes, including supported block decomposition. | `/derreter` |
 
 Hunger and health commands are restricted to Survival and Adventure modes. The light command is available in all game modes.
 
@@ -87,13 +88,15 @@ HavenMine includes automated unit and integration tests for movement trail persi
 
 HavenMine uses a feature-oriented package structure with shared components for common functionality.
 
-* **Feature-based organization:** Commands and gameplay systems are grouped by feature, including `food`, `health`, `craft`, `light`, `social`, `enderchest`, `anvil`, `fly` and `cosmetics`.
+* **Feature-based organization:** Commands and gameplay systems are grouped by feature, including `food`, `health`, `craft`, `light`, `social`, `enderchest`, `anvil`, `fly`, `gamemode`, `autosmelt` and `cosmetics`.
 * **Reusable command handling:** A shared `CooldownCommand` base class and `CommandCooldownManager` handle cooldown behavior without duplicating the same logic across commands.
 * **Cosmetics system:** Dedicated GUI components manage menu creation, item presentation, navigation, and movement trail selection.
 * **Movement particles:** A movement listener detects player movement and jumping to emit the selected particle effect.
 * **Persistent cosmetic selections:** `MovementTrailService` manages active selections, while `MovementTrailRepository` abstracts persistence and `SqliteMovementTrailRepository` handles database operations. Selection loading and saving run asynchronously.
 * **Centralized feedback:** `MessageService` and `PlayerFeedbackService` manage configurable messages, MiniMessage formatting, and reusable sound presets.
 * **Configuration:** Command cooldowns, player-facing messages, and cosmetics GUI text can be customized through `config.yml`.
+* **Flight fall protection:** `FlyFallProtectionService` tracks players protected from fall damage after disabling flight, allowing `FlyListener` to manage their protection state.
+* **Inventory processing:** `AutoSmeltService` handles supported furnace and blast furnace recipes, applies block decomposition rules, and preserves inventory contents when results cannot fit.
 
 ## Disclaimer
 HavenMine is an unofficial community project. It is not an official Minecraft product and is not
