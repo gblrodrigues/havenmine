@@ -12,4 +12,5 @@ object CommandsName {
     const val ANVIL_COMMAND = "anvil"
     const val FLY_COMMAND = "fly"
     const val GAMEMODE_COMMAND = "gamemode"
+    const val AUTOSMELT_COMMAND = "autosmelt"
 }

@@ -88,6 +88,17 @@ messages:
   command_gamemode_already: "<aqua><b>GAMEMODE!</b></aqua> <red>Você já está nesse modo de jogo.</red>"
   command_gamemode_invalid: "<aqua><b>GAMEMODE!</b></aqua> <red>Modo de jogo inválido.</red>"
 
+  command_autosmelt_no_items: "<aqua><b>AUTOSMELT!</b></aqua> <red>Não há itens que possam ser derretidos.</red>"
+  command_autosmelt_insufficient_space: "<aqua><b>AUTOSMELT!</b></aqua> <red>Não há espaço suficiente em seu inventário.</red>"
+  command_autosmelt_success: |-
+    
+    <aqua><b>AUTOSMELT!</b></aqua> <yellow>Você derreteu os seguintes materiais:</yellow>
+
+    %items%
+
+    <gold>Total:</gold> <green>+%total%</green>
+
+
   command_cooldown: "<red><b>ERROR!</b> Aguarde <yellow>%time%</yellow> para utilizar este comando novamente.</red>"
   invalid_game_mode: "<red><b>ERROR!</b> Comando indisponível para este modo de jogo.</red>"
 

@@ -3,6 +3,8 @@ package me.gblrod.havenmine.core.bootstrap
 import me.gblrod.havenmine.core.command.CommandsName
 import me.gblrod.havenmine.core.service.PlayerFeedbackService
 import me.gblrod.havenmine.features.anvil.command.AnvilCommand
+import me.gblrod.havenmine.features.autosmelt.command.AutoSmeltCommand
+import me.gblrod.havenmine.features.autosmelt.service.AutoSmeltService
 import me.gblrod.havenmine.features.cosmetics.command.CosmeticsCommand
 import me.gblrod.havenmine.features.cosmetics.gui.CosmeticsMenuService
 import me.gblrod.havenmine.features.craft.command.CraftCommand
@@ -22,7 +24,8 @@ class CommandRegister(
     private val playerFeedbackService: PlayerFeedbackService,
     private val cosmeticsMenuService: CosmeticsMenuService,
     private val cooldownSeconds: Long,
-    private val flyFallProtectionService: FlyFallProtectionService
+    private val flyFallProtectionService: FlyFallProtectionService,
+    private val autoSmeltService: AutoSmeltService
 ) {
     fun register(): Boolean {
         val commandNames = listOf(
@@ -36,7 +39,8 @@ class CommandRegister(
             CommandsName.ENDERCHEST_COMMAND,
             CommandsName.ANVIL_COMMAND,
             CommandsName.FLY_COMMAND,
-            CommandsName.GAMEMODE_COMMAND
+            CommandsName.GAMEMODE_COMMAND,
+            CommandsName.AUTOSMELT_COMMAND
         )
 
         val commands = commandNames.mapNotNull { name ->
@@ -86,6 +90,13 @@ class CommandRegister(
         commands.getValue(CommandsName.GAMEMODE_COMMAND).setExecutor(
             GamemodeCommand(
                 playerFeedbackService = playerFeedbackService
+            )
+        )
+
+        commands.getValue(CommandsName.AUTOSMELT_COMMAND).setExecutor(
+            AutoSmeltCommand(
+                playerFeedbackService = playerFeedbackService,
+                autoSmeltService = autoSmeltService
             )
         )
 

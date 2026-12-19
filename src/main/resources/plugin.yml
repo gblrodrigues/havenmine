@@ -58,3 +58,8 @@ commands:
     description: Changes the game mode
     aliases:
       - gm
+
+  autosmelt:
+    description: Converts eligible inventory items into their processed materials
+    aliases:
+      - derreter
