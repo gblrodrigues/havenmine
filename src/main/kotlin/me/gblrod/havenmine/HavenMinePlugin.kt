@@ -3,6 +3,7 @@ package me.gblrod.havenmine
 import me.gblrod.havenmine.core.bootstrap.CommandRegister
 import me.gblrod.havenmine.core.service.MessageService
 import me.gblrod.havenmine.core.service.PlayerFeedbackService
+import me.gblrod.havenmine.features.autosmelt.service.AutoSmeltService
 import me.gblrod.havenmine.features.cosmetics.gui.CosmeticsMenuContentFactory
 import me.gblrod.havenmine.features.cosmetics.gui.CosmeticsMenuService
 import me.gblrod.havenmine.features.cosmetics.listener.CosmeticsMenuListener
@@ -27,6 +28,7 @@ class HavenMinePlugin : JavaPlugin() {
         val messageService = MessageService(config = config)
         val playerFeedbackService = PlayerFeedbackService(messageService = messageService)
         val flyFallProtectionService = FlyFallProtectionService()
+        val autoSmeltService = AutoSmeltService()
 
         val storage = MovementTrailStorage(plugin = this)
         movementTrailStorage = storage
@@ -48,7 +50,8 @@ class HavenMinePlugin : JavaPlugin() {
             playerFeedbackService = playerFeedbackService,
             cosmeticsMenuService = cosmeticsMenuService,
             cooldownSeconds = defaultCooldownSeconds,
-            flyFallProtectionService = flyFallProtectionService
+            flyFallProtectionService = flyFallProtectionService,
+            autoSmeltService = autoSmeltService
         )
 
         if (!commandRegistrar.register()) {
